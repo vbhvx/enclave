@@ -1,0 +1,44 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SUPERUSER_URL: postgres://postgres:postgres@localhost:5432/postgres
+      PGPASSWORD: postgres
+      DATABASE_URL: postgres://enclave_app:enclave_app_dev@localhost:5432/enclave
+      MIGRATOR_DATABASE_URL: postgres://enclave_migrator:enclave_migrator_dev@localhost:5432/enclave
+      SESSION_PEPPER: ci-pepper-0123456789abcdef0123456789abcdef
+      ENCRYPTION_KEY: ci-encryption-key-0123456789abcdef01234
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:unit
+      # Integration tests need real Postgres: RLS and row locks are the behaviours under test.
+      - run: npm run test:int
+      - run: npm test -- tests/api
+      - run: npm run build
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
