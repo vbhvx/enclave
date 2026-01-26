@@ -1,0 +1,31 @@
+// Human wording for audit action keys. Unknown keys fall back to the raw key, so a new action is never hidden.
+const LABELS: Record<string, string> = {
+  'account.created': 'Account created', 'account.deactivated': 'Account deactivated', 'account.reactivated': 'Account reactivated',
+  'account.deletion_requested': 'Account deletion requested', 'account.deletion_cancelled': 'Account deletion cancelled', 'account.email_verified': 'Email verified',
+  'addon.enabled': 'Add-on turned on', 'addon.disabled': 'Add-on turned off',
+  'file.uploaded': 'File uploaded', 'file.downloaded': 'File downloaded', 'file.deleted': 'File deleted', 'board.exported': 'Board exported',
+  'apikey.created': 'API key created', 'apikey.revoked': 'API key revoked',
+  'auth.login': 'Signed in', 'auth.login_failed': 'Sign-in failed', 'auth.logout': 'Signed out',
+  'auth.password_changed': 'Password changed', 'auth.password_reset': 'Password reset', 'auth.password_reset_requested': 'Password reset requested',
+  'billing.payment_method_added': 'Payment method added', 'billing.payment_method_removed': 'Payment method removed',
+  'board.created': 'Board created', 'board.deleted': 'Board deleted',
+  'card.created': 'Card created', 'card.deleted': 'Card deleted', 'card.moved': 'Card moved',
+  'invitation.created': 'Invitation sent', 'invitation.resent': 'Invitation resent', 'invitation.revoked': 'Invitation revoked', 'invitation.accepted': 'Invitation accepted',
+  'isolation.run_started': 'Isolation run started', 'isolation.run_finished': 'Isolation run finished',
+  'member.added': 'Member added', 'member.removed': 'Member removed', 'member.left': 'Member left', 'member.role_changed': 'Member role changed',
+  'member.suspended': 'Member suspended', 'member.reinstated': 'Member reinstated',
+  'mfa.totp_enabled': 'Authenticator app turned on', 'mfa.totp_disabled': 'Authenticator app turned off',
+  'mfa.email_otp_enabled': 'Email code turned on', 'mfa.email_otp_disabled': 'Email code turned off',
+  'mfa.recovery_code_used': 'Recovery code used', 'mfa.recovery_codes_regenerated': 'Recovery codes regenerated',
+  'oauth.linked': 'Sign-in provider linked', 'oauth.unlinked': 'Sign-in provider unlinked',
+  'org.created': 'Organization created', 'org.renamed': 'Organization renamed', 'org.slug_changed': 'Organization URL changed',
+  'org.archived': 'Organization archived', 'org.restored': 'Organization restored', 'org.deletion_scheduled': 'Organization deletion scheduled',
+  'plan.changed': 'Plan changed', 'profile.updated': 'Profile updated',
+  'role.created': 'Role created', 'role.deleted': 'Role deleted', 'role.permissions_changed': 'Role permissions changed',
+  'session.revoked': 'Session revoked', 'session.revoked_all_others': 'Other sessions revoked',
+  'subscription.cancel_scheduled': 'Cancellation scheduled', 'subscription.cancel_undone': 'Cancellation undone',
+  'subscription.ended': 'Subscription ended', 'subscription.renewed': 'Subscription renewed',
+  'support.ticket_opened': 'Support ticket opened', 'thread.created': 'Thread created',
+}
+
+export const actionLabel = (key: string) => LABELS[key] ?? key
