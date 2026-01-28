@@ -1,0 +1,7 @@
+process.env.DATABASE_URL = 'postgres://enclave_app:enclave_app_dev@localhost:5432/enclave_test'
+process.env.MIGRATOR_DATABASE_URL = 'postgres://enclave_migrator:enclave_migrator_dev@localhost:5432/enclave_test'
+process.env.SESSION_PEPPER = 'test-pepper-0123456789abcdef0123456789abcdef'
+process.env.ENCRYPTION_KEY = 'test-encryption-key-0123456789abcdef0123'
+process.env.APP_URL = 'http://localhost:3000'
+process.env.WORKER_INLINE = '0'
+process.env.HIBP_DISABLED = '1'
